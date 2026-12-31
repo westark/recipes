@@ -24,13 +24,26 @@ label{display:flex;gap:10px;margin:8px 0}input:checked+span{text-decoration:line
 .tabs button{border:2px solid #cfd3dc}
 .actions button:first-child{background:#1f5f99}.actions button:last-child{background:#a8481c}
 .actions button:first-child[aria-pressed=true]{background:#9fd0ff;color:#101116}.actions button:last-child[aria-pressed=true]{background:#ffc29c;color:#101116}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu[hidden]{display:none}
+.menu button{border:2px solid var(--c);flex:1}.menu button[aria-pressed=true]{background:var(--c);color:#101116}
+ul label,ol label{display:inline}ul:not(.check) input,ol:not(.check) input{display:none}ul:not(.check) input:checked+span,ol:not(.check) input:checked+span{text-decoration:none;opacity:1}
+.check label{display:flex}
+#cats,#meats{flex-direction:column}
+.menu button[hidden]{display:none}
+#title{--c:#f2907c}[hidden]{display:none!important}#back{display:block;margin:0 0 12px}
+header{flex-direction:column;gap:10px}h1,h2{text-align:center}
+#title,#recipes h2{font-size:36px}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Recipes</h1><button id="all">Show all</button></header>
+<button id="back" hidden>‹ Back</button>
+<header><h1>Recipes</h1></header>
+<h2 id="title" hidden></h2>
+<nav id="cats" class="menu"></nav>
+<nav id="meats" class="menu" hidden></nav>
+<p id="empty"></p>
 <div id="recipes"></div>
-<p>Recipes adapted from Ryan Stark’s recipe page.</p>
 </main>
 <script>
 // Edit your recipes here: [name, [ingredients], method]
@@ -335,20 +348,55 @@ for(const [key,list] of Object.entries(data)){
    };
    return b;
   });
-  [["Shopping list",shop],["Start cooking",cook]].forEach(([text,list])=>{
+  [shop,cook].forEach(list=>[...list.children].forEach(li=>{
+   const t=li.textContent;li.textContent="";
+   const l=el("label",li);const box=el("input",l);box.type="checkbox";box.disabled=true;el("span",l,t);
+  }));
+  let mode=null;
+  const modes=[["Shopping list","shop"],["Start cooking","cook"]].map(([text,key])=>{
    const b=el("button",bar,text);b.setAttribute("aria-pressed","false");
    b.onclick=()=>{
-    const on=list.classList.toggle("check");b.setAttribute("aria-pressed",String(on));
-    if(list===cook)ih.hidden=shop.hidden=on;
-    [...list.children].forEach(li=>{
-     const t=li.textContent;li.textContent="";
-     if(on){const l=el("label",li);el("input",l).type="checkbox";el("span",l,t)}else li.textContent=t;
+    mode=mode===key?null:key;
+    modes.forEach(([x,k])=>x.setAttribute("aria-pressed",String(k===mode)));
+    ih.hidden=shop.hidden=mode==="cook";
+    [[shop,"shop"],[cook,"cook"]].forEach(([list,k])=>{
+     list.classList.toggle("check",mode===k);
+     list.querySelectorAll("input").forEach(x=>x.disabled=mode!==k);
     });
    };
+   return [b,key];
   });
  }
 }
-all.onclick=()=>{const open=all.textContent==="Show all";document.querySelectorAll(".r").forEach(d=>d.open=open);all.textContent=open?"Hide all":"Show all"};
+const MEAT={"Chicken Broccoli Casserole":"Chicken","Air Fryer Boneless Chicken Thighs":"Chicken","Turkey Taco":"Turkey","Ginger-Soy Poached Sea Bass":"Fish"};
+let cat=null,meat=null,opened=null;
+const sections=[...recipes.children];
+function menu(nav,names,colors,pick){
+ return names.map((n,i)=>{const b=el("button",nav,n);b.style.setProperty("--c",colors[i]||colors[0]);b.setAttribute("aria-pressed","false");b.onclick=()=>pick(n);return b});
+}
+const keys=Object.keys(data).map(k=>k.split("|"));
+const catButtons=menu(cats,keys.map(k=>k[0]),keys.map(k=>k[1]),n=>{cat=n==="Entrees"&&cat===n?null:n;meat=null;view()});
+const meatButtons=menu(meats,["Beef","Chicken","Turkey","Fish"],[keys[0][1]],n=>{meat=n;view()});
+function view(){
+ catButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===cat)));
+ const entree=cat==="Entrees";
+ document.querySelector("header").hidden=!!cat;
+ cats.hidden=!!cat;meats.hidden=!entree||!!meat;back.hidden=!cat;title.hidden=!entree;
+ title.textContent=meat?meat+" Entrees":"Entrees";
+ let shown=0;
+ sections.forEach((s,i)=>{
+  s.hidden=keys[i][0]!==cat||(entree&&!meat);
+  s.querySelector("h2").hidden=entree;
+  s.querySelectorAll(".r").forEach(d=>{d.hidden=(entree&&MEAT[d.querySelector("summary").textContent]!==meat)||(!!opened&&d!==opened);if(!s.hidden&&!d.hidden)shown++});
+ });
+ empty.textContent=entree&&meat&&!shown?"No "+meat.toLowerCase()+" recipes yet.":"";
+}
+document.querySelectorAll(".r").forEach(d=>d.addEventListener("toggle",()=>{
+ if(d.open)opened=d;else if(opened===d)opened=null;else return;
+ view();
+}));
+back.onclick=()=>{if(opened){opened.open=false;opened=null}else if(meat)meat=null;else cat=null;view()};
+view();
 </script>
 </body>
 </html>
