@@ -48,6 +48,7 @@ header{flex-direction:column;gap:10px}h1,h2{text-align:center}
 <script>
 // Edit your recipes here: [name, [ingredients], method]
 const data={
+ "Appetizers|#7fdcd0": [],
  "Entrees|#f2907c": [
   [
    "Chicken Broccoli Casserole",
@@ -376,7 +377,7 @@ function menu(nav,names,colors,pick){
 }
 const keys=Object.keys(data).map(k=>k.split("|"));
 const catButtons=menu(cats,keys.map(k=>k[0]),keys.map(k=>k[1]),n=>{cat=n==="Entrees"&&cat===n?null:n;meat=null;view()});
-const meatButtons=menu(meats,["Beef","Chicken","Turkey","Fish"],[keys[0][1]],n=>{meat=n;view()});
+const meatButtons=menu(meats,["Beef","Chicken","Turkey","Fish"],["#f2907c"],n=>{meat=n;view()});
 function view(){
  catButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===cat)));
  const entree=cat==="Entrees";
@@ -389,7 +390,7 @@ function view(){
   s.querySelector("h2").hidden=entree;
   s.querySelectorAll(".r").forEach(d=>{d.hidden=(entree&&MEAT[d.querySelector("summary").textContent]!==meat)||(!!opened&&d!==opened);if(!s.hidden&&!d.hidden)shown++});
  });
- empty.textContent=entree&&meat&&!shown?"No "+meat.toLowerCase()+" recipes yet.":"";
+ empty.textContent=cat&&(!entree||meat)&&!shown?"No "+(meat||cat).toLowerCase()+" recipes yet.":"";
 }
 document.querySelectorAll(".r").forEach(d=>d.addEventListener("toggle",()=>{
  if(d.open)opened=d;else if(opened===d)opened=null;else return;
