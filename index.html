@@ -12,56 +12,343 @@ main{max-width:640px;margin:auto;padding:24px 16px 48px}
 header{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:40px;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:0;border-radius:99px;padding:10px 18px}
-#list{margin:20px 0;border:1px solid #666;border-radius:28px;padding:28px 24px;background:linear-gradient(110deg,#1d1612,#8a6540)}
-#list summary{font-size:28px;font-weight:700}
 h2{margin:26px 4px 8px;font-size:24px;color:var(--c)}
 details.r{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 20%,var(--bg));border-radius:18px;margin:10px 0;padding:18px 22px}
 .r summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .r summary::after{content:"⌄";color:var(--c)}
 .r[open] summary::after{content:"⌃"}
 summary{cursor:pointer}
+.tabs{display:flex;gap:10px;margin-top:14px}.tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--c);color:#101116}
+label{display:flex;gap:10px;margin:8px 0}input:checked+span{text-decoration:line-through;opacity:.6}
+.check{list-style:none;padding-left:0}
+.tabs button{border:2px solid #cfd3dc}
+.actions button:first-child{background:#1f5f99}.actions button:last-child{background:#a8481c}
+.actions button:first-child[aria-pressed=true]{background:#9fd0ff;color:#101116}.actions button:last-child[aria-pressed=true]{background:#ffc29c;color:#101116}
 </style>
 </head>
 <body>
 <main>
 <header><h1>Recipes</h1><button id="all">Show all</button></header>
-<details id="list"><summary>Shopping list</summary><div id="items"></div><button id="clear">Clear list</button></details>
 <div id="recipes"></div>
+<p>Recipes adapted from Ryan Stark’s recipe page.</p>
 </main>
 <script>
 // Edit your recipes here: [name, [ingredients], method]
 const data={
-"Entrees|#f2907c":[
-["Chicken Broccoli Casserole",["3 cups cooked chicken","4 cups broccoli florets","2 cups cooked rice","1 can cream of chicken soup","1/2 cup milk","1 1/2 cups cheddar"],"Heat oven to 375°F. Mix everything with 1 cup cheese in a baking dish. Top with the rest and bake 30 minutes, until the center reaches 165°F."],
-["Ginger-Soy Poached Sea Bass",["2 sea bass fillets","1 cup water","3 tbsp soy sauce","6 slices ginger","2 green onions"],"Simmer water, soy sauce and ginger for 5 minutes. Add fish, cover and poach gently 8–10 minutes, to 145°F. Top with green onion."],
-["Turkey Taco",["1 lb ground turkey","2 tbsp taco seasoning","1/2 cup water","8 tortillas","Lettuce, tomato and cheese"],"Brown the turkey to 165°F. Add seasoning and water and simmer 5 minutes. Fill tortillas."],
-["Air Fryer Boneless Chicken Thighs",["1 1/2 lb boneless chicken thighs","1 tbsp oil","1 tsp paprika","1 tsp garlic powder","1 tsp salt"],"Coat chicken in oil and spices. Air fry at 400°F for 10–14 minutes, turning once, to at least 165°F."]],
-"Sides|#f6cc65":[
-["Crispy Frozen French Fries",["1 lb frozen fries","Salt"],"Air fry at 400°F for 12–18 minutes, shaking twice. Salt while hot."],
-["Air-Fried Roasted Potatoes",["1 1/2 lb potatoes, cubed","1 tbsp oil","1 tsp salt","1/2 tsp garlic powder"],"Toss together. Air fry at 400°F for 18–20 minutes, shaking halfway."]],
-"Sauces|#90d69f":[
-["Burger Sauce",["1/2 cup mayonnaise","2 tbsp ketchup","1 tbsp mustard","2 tbsp chopped pickles"],"Stir together and chill for 30 minutes."]]};
-const load=()=>{try{return JSON.parse(localStorage.getItem("shop"))||[]}catch{return[]}};
-let shop=load();
-const el=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
-function draw(){
- items.textContent="";
- if(!shop.length)el("p",items,"Open a recipe and add its ingredients.");
- shop.forEach(s=>{const l=el("label",items);l.style.display="block";el("input",l).type="checkbox";l.append(" "+s)});
- try{localStorage.setItem("shop",JSON.stringify(shop))}catch{}
+ "Entrees|#f2907c": [
+  [
+   "Chicken Broccoli Casserole",
+   [
+    "About 1 head broccoli, pre-steamed",
+    "3–4 cups sliced cooked chicken",
+    "2 cans cream of mushroom soup",
+    "1 cup mayonnaise",
+    "1 tsp lemon juice",
+    "½ tsp curry",
+    "½ cup shredded sharp cheese",
+    "½ cup soft bread crumbs",
+    "1 tbsp melted butter",
+    "Paprika",
+    "Rice, for serving"
+   ],
+   [
+    "Heat oven to 350°F.",
+    "Cut about 1 head pre-steamed broccoli into a casserole dish and layer 3–4 cups sliced cooked chicken over it.",
+    "Mix 2 cans cream of mushroom soup, 1 cup mayonnaise, 1 tsp lemon juice and ½ tsp curry, then pour over.",
+    "Scatter ½ cup shredded sharp cheese over the top.",
+    "Mix ½ cup soft bread crumbs with 1 tbsp melted butter, sprinkle on, and dust with paprika.",
+    "Bake 30 minutes until hot through (165°F). Serve with rice."
+   ]
+  ],
+  [
+   "Ginger-Soy Poached Sea Bass",
+   [
+    "1–2 sea bass fillets (6–8 oz each), thawed",
+    "¼ cup low-sodium soy sauce",
+    "¼ cup mirin",
+    "¼ cup sake or dry white wine",
+    "¼ cup water",
+    "1 tbsp brown sugar",
+    "1½–2 inches ginger, sliced",
+    "1 garlic clove, smashed",
+    "2 scallions",
+    "½ tsp rice vinegar",
+    "½ tsp toasted sesame oil",
+    "½ tbsp cold butter (optional)",
+    "Lemon (optional)"
+   ],
+   [
+    "Pat dry 1–2 thawed sea bass fillets (6–8 oz each).",
+    "In a small lidded pan, simmer ¼ cup low-sodium soy sauce, ¼ cup mirin, ¼ cup sake or dry white wine, ¼ cup water, 1 tbsp brown sugar, 1½–2 inches sliced ginger, 1 smashed garlic clove and the whites of 2 scallions for 3 minutes.",
+    "Lower heat to a bare bubble, add fish and spoon liquid over.",
+    "Cover and cook 8–12 minutes, basting once or twice, to 145°F. Set fish aside.",
+    "Boil the liquid down to about ¼ cup (4–6 minutes) and strain.",
+    "Off heat, stir in ½ tsp rice vinegar, ½ tsp toasted sesame oil and ½ tbsp cold butter (optional).",
+    "Spoon over fish. Top with the sliced scallion greens and lemon (optional)."
+   ]
+  ],
+  [
+   "Turkey Taco",
+   [
+    "1 lb ground turkey",
+    "1½ tbsp chili powder",
+    "2 tsp cumin",
+    "1 tsp paprika",
+    "1 tsp salt",
+    "½ tsp garlic powder",
+    "½ tsp onion powder",
+    "½ tsp oregano",
+    "¼ tsp cayenne",
+    "½ cup water",
+    "1 tbsp apple cider vinegar",
+    "1½ tsp brown sugar"
+   ],
+   [
+    "Mix 1½ tbsp chili powder, 2 tsp cumin, 1 tsp paprika, 1 tsp salt, ½ tsp garlic powder, ½ tsp onion powder, ½ tsp oregano and ¼ tsp cayenne.",
+    "Brown 1 lb ground turkey over medium heat until it reaches 165°F.",
+    "Add the spice mix and ½ cup water, then simmer until most liquid is gone.",
+    "Stir in 1 tbsp apple cider vinegar and 1½ tsp brown sugar."
+   ]
+  ],
+  [
+   "Air Fryer Boneless Chicken Thighs",
+   [
+    "6 boneless chicken thighs",
+    "1 tbsp olive oil",
+    "1 tsp garlic powder",
+    "1 tsp onion powder",
+    "1 tsp paprika",
+    "½ tsp oregano",
+    "½ tsp salt",
+    "½ tsp pepper"
+   ],
+   [
+    "Preheat air fryer to 380°F.",
+    "Dry 6 boneless chicken thighs and coat with 1 tbsp olive oil.",
+    "Mix 1 tsp garlic powder, 1 tsp onion powder, 1 tsp paprika, ½ tsp oregano, ½ tsp salt and ½ tsp pepper, then rub onto the chicken.",
+    "Cook 10 minutes, turn, and cook about 5 more, to at least 165°F."
+   ]
+  ]
+ ],
+ "Sides|#f6cc65": [
+  [
+   "Homemade Crispy Frozen French Fries",
+   [
+    "About 1 lb russet potatoes",
+    "½ tsp baking soda per 2 quarts water",
+    "Avocado oil",
+    "1 tsp kosher salt"
+   ],
+   [
+    "Peel most of the skin from about 1 lb russet potatoes, cut into even fries and rinse briefly.",
+    "Boil 3–4 minutes with ½ tsp baking soda per 2 quarts water, until just softening.",
+    "Drain, steam-dry 5–10 minutes and shake to roughen edges.",
+    "Toss with avocado oil (enough to coat) and 1 tsp kosher salt. Freeze in one layer, then bag.",
+    "Air fry from frozen at 380°F for 8 minutes, shake, then 400°F for 5 minutes."
+   ]
+  ],
+  [
+   "Air-Fried Roasted Potatoes",
+   [
+    "Yukon gold potatoes",
+    "About ½ tsp baking soda",
+    "Salt",
+    "Olive oil",
+    "Black pepper",
+    "Oregano",
+    "Garlic powder"
+   ],
+   [
+    "Cut Yukon gold potatoes into 1-inch cubes.",
+    "Boil 8–10 minutes in salted water with about ½ tsp baking soda.",
+    "Drain, shake hard to roughen and dry well.",
+    "Coat with olive oil and season generously with salt, black pepper, oregano and garlic powder, to taste.",
+    "Air fry at 450°F until crisp, tossing about every 4 minutes."
+   ]
+  ]
+ ],
+ "Sauces|#90d69f": [
+  [
+   "Guga’s Burger Sauce",
+   [
+    "4 tbsp mayonnaise",
+    "4 tbsp ketchup",
+    "1 tbsp yellow mustard",
+    "1 tbsp ponzu",
+    "½ tbsp hot sauce",
+    "1 tsp sweet relish (optional)"
+   ],
+   [
+    "Whisk 4 tbsp mayonnaise, 4 tbsp ketchup, 1 tbsp yellow mustard, 1 tbsp ponzu, ½ tbsp hot sauce and 1 tsp sweet relish (optional) until smooth.",
+    "Chill 20–30 minutes before serving."
+   ]
+  ],
+  [
+   "Pasta Sauce",
+   [
+    "2 tbsp olive oil",
+    "1 lb mild Italian sausage",
+    "1 lb ground sirloin",
+    "1 small onion, diced",
+    "6 garlic cloves, sliced",
+    "4 cans (14.5 oz) stewed tomatoes",
+    "2 cans (15 oz) crushed tomatoes",
+    "1 tsp oregano",
+    "½ tsp crushed red pepper",
+    "½ tsp black pepper",
+    "2½ tsp kosher salt",
+    "½ tsp sugar",
+    "¼ cup fresh basil"
+   ],
+   [
+    "In a large pot over medium heat, brown 1 lb mild Italian sausage and 1 lb ground sirloin in 2 tbsp olive oil (about 7 minutes). Lift out.",
+    "Soften 1 small diced onion in the drippings for 5 minutes, then add 6 sliced garlic cloves for 2 minutes.",
+    "Add 4 cans (14.5 oz each) stewed tomatoes, 2 cans (15 oz each) crushed tomatoes, 1 tsp oregano, ½ tsp crushed red pepper and ½ tsp black pepper. Blend mostly smooth.",
+    "Stir in 2½ tsp kosher salt, ½ tsp sugar, the meat and ¼ cup fresh basil.",
+    "Cover and simmer gently 1 hour."
+   ]
+  ]
+ ],
+ "Desserts|#c3a6ff": [
+  [
+   "Chewy Chocolate Chip Cookies with Flaky Salt",
+   [
+    "½ cup salted butter, softened",
+    "1 cup + 2 tbsp flour",
+    "6 tbsp granulated sugar",
+    "6 tbsp light brown sugar",
+    "1 egg + 1 yolk",
+    "½ tsp vanilla",
+    "½ tsp baking soda",
+    "¼ tsp salt",
+    "½ cup semi-sweet chocolate chips",
+    "Flaky sea salt"
+   ],
+   [
+    "Beat ½ cup softened salted butter, 6 tbsp granulated sugar and 6 tbsp light brown sugar for 2–3 minutes.",
+    "Add 1 egg, 1 egg yolk and ½ tsp vanilla.",
+    "Whisk 1 cup + 2 tbsp flour, ½ tsp baking soda and ¼ tsp salt, mix in just until combined, then add ½ cup semi-sweet chocolate chips.",
+    "Cover and chill 24 hours.",
+    "Heat oven to 350°F and line a sheet with parchment. Make tall 75–85 g balls.",
+    "Bake 12–15 minutes, until edges are golden and centers look slightly soft.",
+    "Sprinkle with flaky sea salt and rest 5–10 minutes on the sheet."
+   ]
+  ],
+  [
+   "Chocolate Mint Cookies",
+   [
+    "¾ cup butter",
+    "1½ cups brown sugar",
+    "2 tbsp water",
+    "2 cups semisweet chocolate chips",
+    "2 eggs",
+    "2½ cups flour",
+    "1¼ tsp baking soda",
+    "½ tsp salt",
+    "36 chocolate mint wafer candies"
+   ],
+   [
+    "Melt ¾ cup butter, 1½ cups brown sugar and 2 tbsp water on low. Stir in 2 cups semisweet chocolate chips until smooth.",
+    "Cool 10 minutes, then beat in 2 eggs one at a time.",
+    "Mix in 2½ cups flour, 1¼ tsp baking soda and ½ tsp salt. Chill about 1 hour.",
+    "Heat oven to 350°F. Roll into 36 balls, 2 inches apart on a sheet.",
+    "Bake 8–10 minutes.",
+    "Top the cookies with 36 chocolate mint wafers (one each), then spread once melted."
+   ]
+  ],
+  [
+   "Grandma’s Chocolate Lava Cake",
+   [
+    "¼ cup butter",
+    "4 oz bittersweet chocolate",
+    "2 eggs",
+    "2 egg yolks",
+    "¼ cup sugar",
+    "2 tsp flour, plus more for dusting"
+   ],
+   [
+    "Melt ¼ cup butter and 4 oz bittersweet chocolate over simmering water.",
+    "Beat 2 eggs, 2 egg yolks and ¼ cup sugar until pale and thick, about 3 minutes.",
+    "Temper with a little chocolate, then combine everything and fold in 2 tsp flour.",
+    "Divide among 4 floured 4-oz ramekins.",
+    "Bake at 450°F about 6 minutes, until sides set and centers stay soft.",
+    "Invert onto plates, wait 10 seconds, lift and serve."
+   ]
+  ]
+ ],
+ "Drinks|#7cc4f2": [
+  [
+   "Ginger Lemonade Switchel",
+   [
+    "¼ cup raw honey",
+    "1 cup hot water",
+    "3 cups cold or room-temperature water (or sparkling mineral water)",
+    "1 tsp apple cider vinegar",
+    "½ cup fresh lemon juice",
+    "1 tsp fresh ginger pulp or juice",
+    "3 drops ConcenTrace trace mineral drops",
+    "3 drops Bach Rescue Remedy (optional)",
+    "¼ tsp sea salt"
+   ],
+   [
+    "Dissolve ¼ cup raw honey in 1 cup hot water in a small heatproof bowl.",
+    "Pour into a jar or pitcher and add 3 cups cold or room-temperature water (or sparkling mineral water).",
+    "Add 1 tsp apple cider vinegar, ½ cup fresh lemon juice and 1 tsp fresh ginger pulp or juice.",
+    "Add 3 drops trace mineral drops, 3 drops Rescue Remedy (optional) and ¼ tsp sea salt. Stir and adjust to taste.",
+    "Refrigerate for up to 1 week. Shake before serving."
+   ]
+  ]
+ ]
+};
+const V={"⅛":.125,"¼":.25,"⅓":1/3,"½":.5,"⅝":.625,"⅔":2/3,"¾":.75};
+const F=Object.entries(V);
+const val=t=>{const c=t.slice(-1);return c in V?(+t.slice(0,-1)||0)+V[c]:+t};
+const fmt=x=>{const w=Math.floor(x+.01),r=x-w;if(r<.02)return String(w);const f=F.find(e=>Math.abs(e[1]-r)<.02);return f?(w||"")+f[0]:String(+x.toFixed(2))};
+const N="(?:\\d+(?:\\.\\d+)?[⅛¼⅓½⅝⅔¾]?|[⅛¼⅓½⅝⅔¾])";
+const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|oz bittersweet|drops|inches sliced)\\b";
+const inStep=new RegExp("(?<![\\d.-])("+N+")(–"+N+")?(?= (?:"+units+"))(?! tsp baking soda per)","g");
+const inList=new RegExp("^((?:About )?)("+N+")(–"+N+")?(?![\\d-])");
+function scale(t,f,isList){
+ if(f===1||/baking soda per/.test(t)&&isList)return t;
+ const n=a=>fmt(val(a)*f), range=(a,b)=>n(a)+(b?"–"+n(b.slice(1)):"");
+ if(isList)t=t.replace(inList,(m,p,a,b)=>p+range(a,b)).replace(new RegExp("\\+ ("+N+")","g"),(m,a)=>"+ "+n(a));
+ else t=t.replace(inStep,(m,a,b)=>range(a,b));
+ return t.replace(new RegExp("("+N+") (cup|can|head|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
 }
+const el=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
 for(const [key,list] of Object.entries(data)){
  const [name,color]=key.split("|");
  const s=el("section",recipes);s.style.setProperty("--c",color);el("h2",s,name);
  for(const [title,ing,how] of list){
   const d=el("details",s);d.className="r";el("summary",d,title);
-  const u=el("ul",d);ing.forEach(i=>el("li",u,i));el("p",d,how);
-  el("button",d,"Add to shopping list").onclick=e=>{shop.push(...ing.map(i=>i+" ("+title+")"));draw();e.target.textContent="Added";e.target.disabled=true};
+  const sizes=el("div",d);sizes.className="tabs";
+  const bar=el("div",d);bar.className="tabs actions";
+  const ih=el("h3",d,"Ingredients");const shop=el("ul",d);
+  el("h3",d,"Instructions");const cook=el("ol",d);
+  ing.forEach(x=>el("li",shop,x).dataset.base=x);how.forEach(x=>el("li",cook,x).dataset.base=x);
+  const note=el("p",d,"Cooking times aren’t changed. Larger batches may need a bigger pan or more than one batch, so check doneness.");note.hidden=true;d.insertBefore(note,bar.nextSibling);
+  const picks=[["½×",.5],["1×",1],["2×",2],["3×",3]].map(([text,f])=>{
+   const b=el("button",sizes,text);b.setAttribute("aria-pressed",String(f===1));
+   b.onclick=()=>{
+    picks.forEach(p=>p.setAttribute("aria-pressed",String(p===b)));note.hidden=f===1;
+    [[shop,true],[cook,false]].forEach(([list,isList])=>[...list.children].forEach(li=>{(li.querySelector("span")||li).textContent=scale(li.dataset.base,f,isList)}));
+   };
+   return b;
+  });
+  [["Shopping list",shop],["Start cooking",cook]].forEach(([text,list])=>{
+   const b=el("button",bar,text);b.setAttribute("aria-pressed","false");
+   b.onclick=()=>{
+    const on=list.classList.toggle("check");b.setAttribute("aria-pressed",String(on));
+    if(list===cook)ih.hidden=shop.hidden=on;
+    [...list.children].forEach(li=>{
+     const t=li.textContent;li.textContent="";
+     if(on){const l=el("label",li);el("input",l).type="checkbox";el("span",l,t)}else li.textContent=t;
+    });
+   };
+  });
  }
 }
 all.onclick=()=>{const open=all.textContent==="Show all";document.querySelectorAll(".r").forEach(d=>d.open=open);all.textContent=open?"Hide all":"Show all"};
-clear.onclick=()=>{shop=[];draw();document.querySelectorAll(".r button").forEach(b=>{b.disabled=false;b.textContent="Add to shopping list"})};
-draw();
 </script>
 </body>
 </html>
