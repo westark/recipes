@@ -22,8 +22,8 @@ summary{cursor:pointer}
 label{display:flex;gap:10px;margin:8px 0}input:checked+span{text-decoration:line-through;opacity:.6}
 .check{list-style:none;padding-left:0}
 .tabs button{border:2px solid #cfd3dc}
-.actions button:first-child{background:#1f5f99}.actions button:last-child{background:#a8481c}
-.actions button:first-child[aria-pressed=true]{background:#9fd0ff;color:#101116}.actions button:last-child[aria-pressed=true]{background:#ffc29c;color:#101116}
+.actions button:first-child{background:#1f5f99}.actions button:nth-child(2){background:#a8481c}
+.actions button:first-child[aria-pressed=true]{background:#9fd0ff;color:#101116}.actions button:nth-child(2)[aria-pressed=true]{background:#ffc29c;color:#101116}
 .menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu[hidden]{display:none}
 .menu button{border:2px solid var(--c);flex:1}.menu button[aria-pressed=true]{background:var(--c);color:#101116}
 ul label,ol label{display:inline}ul:not(.check) input,ol:not(.check) input{display:none}ul:not(.check) input:checked+span,ol:not(.check) input:checked+span{text-decoration:none;opacity:1}
@@ -33,6 +33,7 @@ ul label,ol label{display:inline}ul:not(.check) input,ol:not(.check) input{displ
 #title{--c:#f2907c}[hidden]{display:none!important}#back{display:block;margin:0 0 12px}
 header{flex-direction:column;gap:10px}h1,h2{text-align:center}
 #title,#recipes h2{font-size:36px}
+.actions{gap:8px}.actions button{padding:10px 6px}.actions button:nth-child(3){background:#5b3f8f}.actions button:nth-child(3)[aria-pressed=true]{background:#d3bfff;color:#101116}
 </style>
 </head>
 <body>
@@ -48,8 +49,60 @@ header{flex-direction:column;gap:10px}h1,h2{text-align:center}
 <script>
 // Edit your recipes here: [name, [ingredients], method]
 const data={
- "Breakfast|#f7a8c9": [],
- "Appetizers|#7fdcd0": [],
+ "Breakfast|#f7a8c9": [
+  [
+   "Crustless Spinach and Cheese Quiche",
+   [
+    "1 package (10 oz) frozen chopped spinach, thawed",
+    "1 tbsp olive oil",
+    "½ tbsp butter",
+    "1 large onion, chopped",
+    "5 eggs",
+    "1½ cups shredded mozzarella",
+    "1 cup shredded sharp cheddar",
+    "⅓ cup grated Parmesan",
+    "½ tsp salt",
+    "⅛ tsp black pepper"
+   ],
+   [
+    "Heat oven to 375°F and grease a 9-inch pie dish.",
+    "Squeeze the extra water out of 1 package (10 oz) thawed spinach.",
+    "Sauté 1 onion (large, chopped) in 1 tbsp olive oil and ½ tbsp butter until golden.",
+    "Beat 5 eggs in a large bowl.",
+    "Mix in 1½ cups mozzarella, 1 cup sharp cheddar, ⅓ cup Parmesan, the spinach, onion, ½ tsp salt and ⅛ tsp black pepper.",
+    "Pour into the dish and bake about 22 minutes, until the center is set (160°F). Give it more time if needed."
+   ]
+  ]
+ ],
+ "Appetizers|#7fdcd0": [
+  [
+   "Mindy’s Granola",
+   [
+    "2 cups old-fashioned rolled oats",
+    "½ cup milled flax seed",
+    "1 cup shelled sunflower seeds",
+    "½ cup chopped pecans (hearty chunks)",
+    "½ cup chopped almonds",
+    "½ cup whole cashews",
+    "½ cup pumpkin seeds",
+    "½ cup shredded coconut",
+    "¼ cup canola oil",
+    "½ cup honey",
+    "2 tbsp firmly packed brown sugar",
+    "1 tsp cinnamon",
+    "1 tsp vanilla extract"
+   ],
+   [
+    "Heat oven to 300°F.",
+    "In a large bowl, combine 2 cups old-fashioned rolled oats, ½ cup milled flax seed, 1 cup shelled sunflower seeds, ½ cup chopped pecans, ½ cup chopped almonds, ½ cup whole cashews, ½ cup pumpkin seeds and ½ cup shredded coconut. Don’t chop the nuts too finely.",
+    "Add ¼ cup canola oil, ½ cup honey, 2 tbsp brown sugar, 1 tsp cinnamon and 1 tsp vanilla extract. Mix with a wooden spoon.",
+    "Spread on large rimmed baking sheets (two for one batch).",
+    "Bake about 40 minutes, stirring every 10 minutes, until lightly golden. If the sheets are on different racks, swap them halfway. Watch closely, since pans vary.",
+    "Right away, scrape onto parchment or wax paper, no more than ¼ inch deep.",
+    "Cool completely (30–45 minutes), then store in an airtight container. Good with fresh fruit, Greek yogurt or ice cream."
+   ]
+  ]
+ ],
  "Entrees|#f2907c": [
   [
    "Chicken Broccoli Casserole",
@@ -143,6 +196,54 @@ const data={
     "Mix 1 tsp garlic powder, 1 tsp onion powder, 1 tsp paprika, ½ tsp oregano, ½ tsp salt and ½ tsp pepper, then rub onto the chicken.",
     "Cook 10 minutes, turn, and cook about 5 more, to at least 165°F."
    ]
+  ],
+  [
+   "Air Fryer Salmon",
+   [
+    "4 salmon fillets (6 oz each)",
+    "Kosher salt",
+    "Freshly ground black pepper",
+    "1 garlic clove, minced",
+    "2 tbsp whole grain mustard",
+    "1 tbsp packed brown sugar",
+    "2 tsp extra-virgin olive oil",
+    "½ tsp fresh thyme leaves"
+   ],
+   [
+    "Season 4 salmon fillets (6 oz each) all over with kosher salt and black pepper.",
+    "Whisk 1 garlic clove (minced), 2 tbsp whole grain mustard, 1 tbsp packed brown sugar, 2 tsp extra-virgin olive oil and ½ tsp fresh thyme leaves.",
+    "Spread the mixture evenly over the tops of the fillets.",
+    "Arrange in the air fryer basket with space between them, on parchment if you like.",
+    "Air fry at 400°F for about 10 minutes, to 145°F inside. Timing varies with thickness."
+   ]
+  ],
+  [
+   "Roasted Whole Turkey",
+   [
+    "1 whole turkey (about 15 lb)",
+    "½ cup softened butter",
+    "1 tsp salt",
+    "1 tsp black pepper",
+    "1 tsp garlic powder",
+    "1 tsp dried thyme",
+    "1 tsp dried rosemary",
+    "1 onion, quartered",
+    "1 lemon, quartered",
+    "Fresh rosemary or thyme sprigs (optional)",
+    "1–2 cups chicken broth or water (optional)"
+   ],
+   [
+    "If frozen, thaw the turkey in the refrigerator for about 3–4 days.",
+    "Heat oven to 325°F. Remove the neck and giblets, then pat the turkey dry. Don’t rinse it.",
+    "Tuck the wing tips under and set breast-side up on a rack in a roasting pan.",
+    "Mix ½ cup softened butter with 1 tsp salt, 1 tsp black pepper, 1 tsp garlic powder, 1 tsp dried thyme and 1 tsp dried rosemary.",
+    "Rub the butter over the skin, and some under the breast skin if you can loosen it gently.",
+    "Put 1 quartered onion, 1 quartered lemon and the fresh herbs (optional) in the cavity. Don’t pack it tightly.",
+    "Add 1–2 cups chicken broth or water to the pan, if you like.",
+    "Roast about 3¾–4¼ hours for a 15-pound unstuffed turkey, covering loosely with foil if it browns too fast.",
+    "Start checking around 3½ hours. The breast, inner thigh and inner wing must each reach 165°F, with the thermometer not touching bone.",
+    "Cover loosely with foil and rest 20–30 minutes before carving."
+   ]
   ]
  ],
  "Sides|#f6cc65": [
@@ -221,6 +322,24 @@ const data={
     "Add 4 cans (14.5 oz each) stewed tomatoes, 2 cans (15 oz each) crushed tomatoes, 1 tsp oregano, ½ tsp crushed red pepper and ½ tsp black pepper. Blend mostly smooth.",
     "Stir in 2½ tsp kosher salt, ½ tsp sugar, the meat and ¼ cup fresh basil.",
     "Cover and simmer gently 1 hour."
+   ]
+  ],
+  [
+   "Grandma’s Chocolate Fudge Sauce",
+   [
+    "½ cup butter",
+    "4 oz unsweetened chocolate (cocoa option in step 1)",
+    "2 cups sugar (more to taste)",
+    "½ tsp salt",
+    "1 can (12 oz) evaporated milk",
+    "1 tsp vanilla extract"
+   ],
+   [
+    "Melt ½ cup butter and 4 oz unsweetened chocolate in a double boiler or very heavy saucepan. (Instead of chocolate, you can use ¾ cup unsweetened cocoa and 3 tbsp extra butter.)",
+    "Stir in 2 cups sugar (up to 3 cups) a little at a time, blending well before each addition. It will get very thick and dry.",
+    "Add ½ tsp salt, then slowly stir in 1 can (12 oz) evaporated milk, a little at a time.",
+    "Cook about 10 minutes, until the sugar dissolves and the flavors blend.",
+    "Remove from heat and stir in 1 tsp vanilla extract. Serve hot or cold. Makes about a quart at 1×."
    ]
   ]
  ],
@@ -312,15 +431,35 @@ const data={
     "Add 3 drops trace mineral drops, 3 drops Rescue Remedy (optional) and ¼ tsp sea salt. Stir and adjust to taste.",
     "Refrigerate for up to 1 week. Shake before serving."
    ]
+  ],
+  [
+   "Ginger-Lemon-Turmeric",
+   [
+    "2 cups water",
+    "1–2 inches fresh ginger root, thinly sliced",
+    "½–1 tsp ground turmeric (or fresh turmeric, sliced)",
+    "½ lemon, juiced",
+    "1–2 tbsp honey, to taste",
+    "Small pinch of black pepper (optional, recommended)",
+    "Cinnamon stick (optional)"
+   ],
+   [
+    "Peel and thinly slice 1–2 inches fresh ginger root.",
+    "Bring 2 cups water to a boil. Add the ginger and ½–1 tsp ground turmeric (or sliced fresh turmeric), plus the cinnamon stick if using.",
+    "Reduce heat and simmer gently for 8–10 minutes.",
+    "Strain into mugs.",
+    "When slightly cooled, stir in the juice of ½ lemon and 1–2 tbsp honey.",
+    "Add a small pinch of black pepper, if you like."
+   ]
   ]
  ]
 };
-const V={"⅛":.125,"¼":.25,"⅓":1/3,"½":.5,"⅝":.625,"⅔":2/3,"¾":.75};
+const V={"⅛":.125,"⅙":1/6,"¼":.25,"⅓":1/3,"½":.5,"⅝":.625,"⅔":2/3,"¾":.75};
 const F=Object.entries(V);
 const val=t=>{const c=t.slice(-1);return c in V?(+t.slice(0,-1)||0)+V[c]:+t};
 const fmt=x=>{const w=Math.floor(x+.01),r=x-w;if(r<.02)return String(w);const f=F.find(e=>Math.abs(e[1]-r)<.02);return f?(w||"")+f[0]:String(+x.toFixed(2))};
-const N="(?:\\d+(?:\\.\\d+)?[⅛¼⅓½⅝⅔¾]?|[⅛¼⅓½⅝⅔¾])";
-const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|oz bittersweet|drops|inches sliced)\\b";
+const N="(?:\\d+(?:\\.\\d+)?[⅛⅙¼⅓½⅝⅔¾]?|[⅛⅙¼⅓½⅝⅔¾])";
+const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|package|onion|quartered|inches fresh|lemon and|oz unsweetened|salmon|oz bittersweet|drops|inches sliced)\\b";
 const inStep=new RegExp("(?<![\\d.-])("+N+")(–"+N+")?(?= (?:"+units+"))(?! tsp baking soda per)","g");
 const inList=new RegExp("^((?:About )?)("+N+")(–"+N+")?(?![\\d-])");
 function scale(t,f,isList){
@@ -328,8 +467,9 @@ function scale(t,f,isList){
  const n=a=>fmt(val(a)*f), range=(a,b)=>n(a)+(b?"–"+n(b.slice(1)):"");
  if(isList)t=t.replace(inList,(m,p,a,b)=>p+range(a,b)).replace(new RegExp("\\+ ("+N+")","g"),(m,a)=>"+ "+n(a));
  else t=t.replace(inStep,(m,a,b)=>range(a,b));
- return t.replace(new RegExp("("+N+") (cup|can|head|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
+ return t.replace(new RegExp("("+N+") (cup|can|head|package|large onion|onion|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
 }
+const NOTES={"Ginger Lemonade Switchel": ["Too strong of a honey taste. Reduce the honey next time.", "For a single batch, try 3 tablespoons of honey."], "Ginger-Soy Poached Sea Bass": ["My take: The fish was probably either cooked too hot or not Chilean sea bass. The recipe’s 145°F is on the firm side, and other sea bass is too lean to turn buttery. Freezing probably mattered little, unless it was frozen slowly at home or refrozen.", "Next time:", ["Buy Chilean sea bass. Check that the label says so.", "Cook it lower and slower. Sous vide at 132°F for about 30 minutes for a 1-inch fillet, or 40 to 45 minutes if it’s thicker. On the stove, poach it with no bubbles and pull it at 130 to 135°F.", "Keep the sauce as is. For sous vide, simmer it separately and spoon it over at the end.", "Optional: If you poach it, first soak the thawed fish for 15 minutes in 2 cups of cold water with 1½ tbsp of kosher salt, to help it stay moist. For sous vide, just salt it lightly."], "These temperatures are below the USDA’s 145°F guideline, so use 145°F for anyone pregnant, older or with a weak immune system.", "If you change only one thing, make it the fish if yours wasn’t Chilean, or the temperature if it was. I haven’t tested any of this on your recipe, so treat it as a best guess."]};
 const el=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
 for(const [key,list] of Object.entries(data)){
  const [name,color]=key.split("|");
@@ -339,7 +479,7 @@ for(const [key,list] of Object.entries(data)){
   const sizes=el("div",d);sizes.className="tabs";
   const bar=el("div",d);bar.className="tabs actions";
   const ih=el("h3",d,"Ingredients");const shop=el("ul",d);
-  el("h3",d,"Instructions");const cook=el("ol",d);
+  const ch=el("h3",d,"Instructions");const cook=el("ol",d);
   ing.forEach(x=>el("li",shop,x).dataset.base=x);how.forEach(x=>el("li",cook,x).dataset.base=x);
   const note=el("p",d,"Cooking times aren’t changed. Larger batches may need a bigger pan or more than one batch, so check doneness.");note.hidden=true;d.insertBefore(note,bar.nextSibling);
   const picks=[["½×",.5],["1×",1],["2×",2],["3×",3]].map(([text,f])=>{
@@ -354,13 +494,16 @@ for(const [key,list] of Object.entries(data)){
    const t=li.textContent;li.textContent="";
    const l=el("label",li);const box=el("input",l);box.type="checkbox";box.disabled=true;el("span",l,t);
   }));
+  const exp=el("div",d);exp.hidden=true;
+  (NOTES[title]||["No notes yet."]).forEach(n=>{if(Array.isArray(n)){const o=el("ol",exp);n.forEach(x=>el("li",o,x))}else el("p",exp,n)});
   let mode=null;
-  const modes=[["Shopping list","shop"],["Start cooking","cook"]].map(([text,key])=>{
+  const modes=[["Shopping list","shop"],["Start cooking","cook"],["Experience","exp"]].map(([text,key])=>{
    const b=el("button",bar,text);b.setAttribute("aria-pressed","false");
    b.onclick=()=>{
     mode=mode===key?null:key;
     modes.forEach(([x,k])=>x.setAttribute("aria-pressed",String(k===mode)));
-    ih.hidden=shop.hidden=mode==="cook";
+    ih.hidden=shop.hidden=mode==="cook"||mode==="exp";
+    ch.hidden=cook.hidden=mode==="exp";exp.hidden=mode!=="exp";
     [[shop,"shop"],[cook,"cook"]].forEach(([list,k])=>{
      list.classList.toggle("check",mode===k);
      list.querySelectorAll("input").forEach(x=>x.disabled=mode!==k);
@@ -370,7 +513,7 @@ for(const [key,list] of Object.entries(data)){
   });
  }
 }
-const MEAT={"Chicken Broccoli Casserole":"Chicken","Air Fryer Boneless Chicken Thighs":"Chicken","Turkey Taco":"Turkey","Ginger-Soy Poached Sea Bass":"Fish"};
+const MEAT={"Chicken Broccoli Casserole":"Chicken","Air Fryer Boneless Chicken Thighs":"Chicken","Turkey Taco":"Turkey","Roasted Whole Turkey":"Turkey","Ginger-Soy Poached Sea Bass":"Fish","Air Fryer Salmon":"Fish"};
 let cat=null,meat=null,opened=null;
 const sections=[...recipes.children];
 function menu(nav,names,colors,pick){
