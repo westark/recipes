@@ -72,6 +72,31 @@ const data={
     "Mix in 1½ cups mozzarella, 1 cup sharp cheddar, ⅓ cup Parmesan, the spinach, onion, ½ tsp salt and ⅛ tsp black pepper.",
     "Pour into the dish and bake about 22 minutes, until the center is set (160°F). Give it more time if needed."
    ]
+  ],
+  [
+   "Spinach, Mushroom and Feta Quiche",
+   [
+    "1 tbsp extra-virgin olive oil",
+    "1 small sweet onion, diced",
+    "4 oz white or cremini mushrooms, sliced",
+    "2 garlic cloves, minced",
+    "10 oz frozen chopped spinach, thawed and drained",
+    "6 oz crumbled feta",
+    "8 oz shredded cheddar",
+    "5 large eggs",
+    "½ cup milk",
+    "¼ tsp salt",
+    "¼ tsp black pepper"
+   ],
+   [
+    "Heat oven to 350°F and lightly grease a 9-inch deep-dish pie plate.",
+    "Heat 1 tbsp olive oil in a skillet over medium-high. Cook 1 onion (small, diced) and 4 oz sliced mushrooms 5–7 minutes, until soft.",
+    "Add 2 garlic cloves (minced) and cook 1 more minute.",
+    "Off the heat, stir in 10 oz thawed, drained spinach, 6 oz feta and 8 oz cheddar. Spoon into the pie plate.",
+    "Whisk 5 large eggs, ½ cup milk, ¼ tsp salt and ¼ tsp black pepper, then pour evenly over the filling.",
+    "Bake 40–45 minutes, until the eggs are set (160°F) and the top is lightly golden.",
+    "Cool 10 minutes before slicing."
+   ]
   ]
  ],
  "Appetizers|#7fdcd0": [
@@ -243,6 +268,42 @@ const data={
     "Roast about 3¾–4¼ hours for a 15-pound unstuffed turkey, covering loosely with foil if it browns too fast.",
     "Start checking around 3½ hours. The breast, inner thigh and inner wing must each reach 165°F, with the thermometer not touching bone.",
     "Cover loosely with foil and rest 20–30 minutes before carving."
+   ]
+  ],
+  [
+   "Beef Bourguignon",
+   [
+    "4 tbsp olive oil",
+    "8 oz bacon, chopped",
+    "3 lb beef chuck roast, cut into 1½-inch chunks",
+    "2 medium carrots, cut into 1-inch pieces",
+    "1 large white onion, sliced",
+    "¾ tsp kosher salt",
+    "¾ tsp freshly ground black pepper",
+    "3 tbsp all-purpose flour",
+    "1 bottle (750 ml) dry red wine",
+    "4 cups beef broth",
+    "2 tbsp tomato paste",
+    "4 garlic cloves, smashed",
+    "2 bay leaves",
+    "½ tsp fresh thyme leaves",
+    "4 tbsp unsalted butter",
+    "1 package (12 oz) frozen pearl onions, thawed",
+    "1 herb bundle (6 parsley sprigs, 3 thyme sprigs, 1 bay leaf)",
+    "1 lb button mushrooms, trimmed and quartered",
+    "Mashed potatoes, cheese grits or crusty bread, for serving"
+   ],
+   [
+    "Heat oven to 325°F.",
+    "In a large Dutch oven, cook 8 oz bacon in 4 tbsp olive oil until crisp. Lift out.",
+    "Pat 3 lb beef chunks dry, season with ¾ tsp kosher salt and ¾ tsp black pepper, and brown in batches. Set aside.",
+    "Cook 2 medium carrots and 1 onion (large, white, sliced) in the pot until softened.",
+    "Stir in 3 tbsp flour and cook 1 minute.",
+    "Add 1 bottle (750 ml) red wine, 4 cups beef broth, 2 tbsp tomato paste, 4 garlic cloves, 2 bay leaves and ½ tsp thyme leaves, scraping up the browned bits.",
+    "Return the beef and bacon, add 1 herb bundle and bring to a simmer.",
+    "Cover and bake about 2½–3 hours, until the beef is very tender.",
+    "Near the end, brown 1 package (12 oz) pearl onions and 1 lb mushrooms in 4 tbsp butter, then stir them into the pot.",
+    "Remove the herb bundle and bay leaves. Simmer on the stove if the sauce needs thickening. Serve with mashed potatoes, cheese grits or bread."
    ]
   ]
  ],
@@ -459,7 +520,7 @@ const F=Object.entries(V);
 const val=t=>{const c=t.slice(-1);return c in V?(+t.slice(0,-1)||0)+V[c]:+t};
 const fmt=x=>{const w=Math.floor(x+.01),r=x-w;if(r<.02)return String(w);const f=F.find(e=>Math.abs(e[1]-r)<.02);return f?(w||"")+f[0]:String(+x.toFixed(2))};
 const N="(?:\\d+(?:\\.\\d+)?[⅛⅙¼⅓½⅝⅔¾]?|[⅛⅙¼⅓½⅝⅔¾])";
-const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|package|onion|quartered|inches fresh|lemon and|oz unsweetened|salmon|oz bittersweet|drops|inches sliced)\\b";
+const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|oz sliced|oz thawed|oz feta|oz cheddar|large eggs|oz bacon|medium|bottle|bay|herb|package|onion|quartered|inches fresh|lemon and|oz unsweetened|salmon|oz bittersweet|drops|inches sliced)\\b";
 const inStep=new RegExp("(?<![\\d.-])("+N+")(–"+N+")?(?= (?:"+units+"))(?! tsp baking soda per)","g");
 const inList=new RegExp("^((?:About )?)("+N+")(–"+N+")?(?![\\d-])");
 function scale(t,f,isList){
@@ -467,9 +528,12 @@ function scale(t,f,isList){
  const n=a=>fmt(val(a)*f), range=(a,b)=>n(a)+(b?"–"+n(b.slice(1)):"");
  if(isList)t=t.replace(inList,(m,p,a,b)=>p+range(a,b)).replace(new RegExp("\\+ ("+N+")","g"),(m,a)=>"+ "+n(a));
  else t=t.replace(inStep,(m,a,b)=>range(a,b));
- return t.replace(new RegExp("("+N+") (cup|can|head|package|large onion|onion|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
+ return t.replace(new RegExp("("+N+") (cup|can|head|small sweet onion|large white onion|bottle|herb bundle|package|large onion|onion|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
 }
 const NOTES={"Ginger Lemonade Switchel": ["Too strong of a honey taste. Reduce the honey next time.", "For a single batch, try 3 tablespoons of honey."], "Ginger-Soy Poached Sea Bass": ["My take: The fish was probably either cooked too hot or not Chilean sea bass. The recipe’s 145°F is on the firm side, and other sea bass is too lean to turn buttery. Freezing probably mattered little, unless it was frozen slowly at home or refrozen.", "Next time:", ["Buy Chilean sea bass. Check that the label says so.", "Cook it lower and slower. Sous vide at 132°F for about 30 minutes for a 1-inch fillet, or 40 to 45 minutes if it’s thicker. On the stove, poach it with no bubbles and pull it at 130 to 135°F.", "Keep the sauce as is. For sous vide, simmer it separately and spoon it over at the end.", "Optional: If you poach it, first soak the thawed fish for 15 minutes in 2 cups of cold water with 1½ tbsp of kosher salt, to help it stay moist. For sous vide, just salt it lightly."], "These temperatures are below the USDA’s 145°F guideline, so use 145°F for anyone pregnant, older or with a weak immune system.", "If you change only one thing, make it the fish if yours wasn’t Chilean, or the temperature if it was. I haven’t tested any of this on your recipe, so treat it as a best guess."]};
+// Recipes listed in a second category
+const cat2=n=>data[Object.keys(data).find(k=>k.startsWith(n+"|"))];
+cat2("Desserts").push(cat2("Sauces").find(r=>r[0]==="Grandma’s Chocolate Fudge Sauce"));
 const el=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
 for(const [key,list] of Object.entries(data)){
  const [name,color]=key.split("|");
@@ -513,7 +577,7 @@ for(const [key,list] of Object.entries(data)){
   });
  }
 }
-const MEAT={"Chicken Broccoli Casserole":"Chicken","Air Fryer Boneless Chicken Thighs":"Chicken","Turkey Taco":"Turkey","Roasted Whole Turkey":"Turkey","Ginger-Soy Poached Sea Bass":"Fish","Air Fryer Salmon":"Fish"};
+const MEAT={"Chicken Broccoli Casserole":"Chicken","Air Fryer Boneless Chicken Thighs":"Chicken","Turkey Taco":"Turkey","Beef Bourguignon":"Beef","Roasted Whole Turkey":"Turkey","Ginger-Soy Poached Sea Bass":"Fish","Air Fryer Salmon":"Fish"};
 let cat=null,meat=null,opened=null;
 const sections=[...recipes.children];
 function menu(nav,names,colors,pick){
