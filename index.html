@@ -585,7 +585,7 @@ function menu(nav,names,colors,pick){
 }
 const keys=Object.keys(data).map(k=>k.split("|"));
 const catButtons=menu(cats,keys.map(k=>k[0]),keys.map(k=>k[1]),n=>{cat=n==="Entrees"&&cat===n?null:n;meat=null;view()});
-const meatButtons=menu(meats,["Beef","Chicken","Turkey","Fish"],["#f2907c"],n=>{meat=n;view()});
+const meatButtons=menu(meats,["Beef","Chicken","Turkey","Fish","Pork"],["#f2907c"],n=>{meat=n;view()});
 function view(){
  catButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===cat)));
  const entree=cat==="Entrees";
