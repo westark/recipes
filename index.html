@@ -307,6 +307,32 @@ const data={
    ]
   ]
  ],
+ "Soups|#ffab66": [
+  [
+   "Bone Broth",
+   [
+    "4 lb beef or chicken bones",
+    "2 medium onions, quartered",
+    "4 celery stalks, cut into chunks",
+    "2 medium carrots, cut into chunks",
+    "4 garlic cloves, smashed",
+    "2 tbsp apple cider vinegar",
+    "2 bay leaves",
+    "1 tsp black peppercorns",
+    "4 quarts cold water",
+    "Salt, to taste"
+   ],
+   [
+    "For deeper flavor, roast 4 lb bones at 425°F for 30–40 minutes.",
+    "Put the bones in a large stockpot with 2 tbsp apple cider vinegar and 4 quarts cold water. Let sit 30 minutes.",
+    "Add 2 medium onions, 4 celery stalks, 2 medium carrots, 4 garlic cloves, 2 bay leaves and 1 tsp peppercorns.",
+    "Bring to a boil, then lower to a gentle simmer and skim off the foam.",
+    "Simmer partly covered, adding hot water to keep the bones covered: about 12 hours for chicken, up to 24 for beef.",
+    "Strain and add salt to taste.",
+    "Cool quickly in shallow containers and refrigerate within 2 hours. Use within 4 days or freeze."
+   ]
+  ]
+ ],
  "Sides|#f6cc65": [
   [
    "Homemade Crispy Frozen French Fries",
@@ -520,7 +546,7 @@ const F=Object.entries(V);
 const val=t=>{const c=t.slice(-1);return c in V?(+t.slice(0,-1)||0)+V[c]:+t};
 const fmt=x=>{const w=Math.floor(x+.01),r=x-w;if(r<.02)return String(w);const f=F.find(e=>Math.abs(e[1]-r)<.02);return f?(w||"")+f[0]:String(+x.toFixed(2))};
 const N="(?:\\d+(?:\\.\\d+)?[⅛⅙¼⅓½⅝⅔¾]?|[⅛⅙¼⅓½⅝⅔¾])";
-const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|oz sliced|oz thawed|oz feta|oz cheddar|large eggs|oz bacon|medium|bottle|bay|herb|package|onion|quartered|inches fresh|lemon and|oz unsweetened|salmon|oz bittersweet|drops|inches sliced)\\b";
+const units="(?:tbsp|tsp|cups?|cans?|lb|head|eggs?|small|smashed|thawed|sliced|boneless|mild|ground|softened|scallions|garlic|balls|floured|chocolate mint|celery|quarts|oz sliced|oz thawed|oz feta|oz cheddar|large eggs|oz bacon|medium|bottle|bay|herb|package|onion|quartered|inches fresh|lemon and|oz unsweetened|salmon|oz bittersweet|drops|inches sliced)\\b";
 const inStep=new RegExp("(?<![\\d.-])("+N+")(–"+N+")?(?= (?:"+units+"))(?! tsp baking soda per)","g");
 const inList=new RegExp("^((?:About )?)("+N+")(–"+N+")?(?![\\d-])");
 function scale(t,f,isList){
@@ -528,7 +554,7 @@ function scale(t,f,isList){
  const n=a=>fmt(val(a)*f), range=(a,b)=>n(a)+(b?"–"+n(b.slice(1)):"");
  if(isList)t=t.replace(inList,(m,p,a,b)=>p+range(a,b)).replace(new RegExp("\\+ ("+N+")","g"),(m,a)=>"+ "+n(a));
  else t=t.replace(inStep,(m,a,b)=>range(a,b));
- return t.replace(new RegExp("("+N+") (cup|can|head|small sweet onion|large white onion|bottle|herb bundle|package|large onion|onion|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
+ return t.replace(new RegExp("("+N+") (cup|can|head|quart|small sweet onion|large white onion|bottle|herb bundle|package|large onion|onion|egg yolk|egg|yolk|small onion|small diced onion|garlic clove|smashed garlic clove)s?\\b(?! yolk)","g"),(m,a,u)=>a+" "+u+(val(a)>1?"s":""));
 }
 const NOTES={"Roasted Whole Turkey": ["Jan 1, 2027: Cooked a 12-pound turkey for 3 hours. That was the right amount of time."], "Ginger Lemonade Switchel": ["Too strong of a honey taste. Reduce the honey next time.", "For a single batch, try 3 tablespoons of honey."], "Ginger-Soy Poached Sea Bass": ["My take: The fish was probably either cooked too hot or not Chilean sea bass. The recipe’s 145°F is on the firm side, and other sea bass is too lean to turn buttery. Freezing probably mattered little, unless it was frozen slowly at home or refrozen.", "Next time:", ["Buy Chilean sea bass. Check that the label says so.", "Cook it lower and slower. Sous vide at 132°F for about 30 minutes for a 1-inch fillet, or 40 to 45 minutes if it’s thicker. On the stove, poach it with no bubbles and pull it at 130 to 135°F.", "Keep the sauce as is. For sous vide, simmer it separately and spoon it over at the end.", "Optional: If you poach it, first soak the thawed fish for 15 minutes in 2 cups of cold water with 1½ tbsp of kosher salt, to help it stay moist. For sous vide, just salt it lightly."], "These temperatures are below the USDA’s 145°F guideline, so use 145°F for anyone pregnant, older or with a weak immune system.", "If you change only one thing, make it the fish if yours wasn’t Chilean, or the temperature if it was. I haven’t tested any of this on your recipe, so treat it as a best guess."]};
 // Recipes listed in a second category
